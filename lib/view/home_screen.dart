@@ -1,4 +1,3 @@
-import 'package:classko/model/user_model.dart';
 import 'package:classko/viewmodel/user_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

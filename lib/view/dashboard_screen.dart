@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -13,9 +14,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        leading: Icon(Icons.arrow_back_ios),
-        actions: [Icon(Icons.more_horiz)],
-        title: Text("Abhishek"),
+        leading: const Icon(Icons.arrow_back_ios),
+        actions: const [Icon(Icons.more_horiz)],
+        title: const Text("Abhishek"),
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -24,29 +25,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Image.asset("assets/images/user.png", height: 100, width: 100),
+              // Note: assets might be missing
+              const Icon(Icons.person, size: 100),
+              // Image.asset("assets/images/user.png", height: 100, width: 100),
 
-              Column(children: [Text("174"), Text("Posts")]),
+              const Column(children: [Text("174"), Text("Posts")]),
 
-              Column(children: [Text("1M"), Text("Followers")]),
+              const Column(children: [Text("1M"), Text("Followers")]),
 
-              Column(children: [Text("174k"), Text("Following")]),
+              const Column(children: [Text("174k"), Text("Following")]),
             ],
           ),
           Padding(
-            // padding: const EdgeInsets.only(top: ,left: ,right: ,bottom: ),
-            // padding: const EdgeInsets.all(10.0),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                InkWell(onTap: () {}, child: Text("Abhishek Singh")),
+                InkWell(onTap: () {}, child: const Text("Abhishek Singh")),
                 GestureDetector(
-                    onTap: (){},
-                    child: Text("Flutter Developer", style: TextStyle(color: Colors.grey))),
-                Text("stw0066@softwarica.edu.np"),
-                Text("Followed by ram and shyam"),
+                    onTap: () {},
+                    child: const Text("Flutter Developer", style: TextStyle(color: Colors.grey))),
+                const Text("stw0066@softwarica.edu.np"),
+                const Text("Followed by ram and shyam"),
               ],
             ),
           ),
@@ -64,50 +65,51 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  onPressed: () {
-                  },
-                  child: Text("Follow"),
+                  onPressed: () {},
+                  child: const Text("Follow"),
                 ),
                 OutlinedButton(
-                    style: ElevatedButton.styleFrom(
+                    style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       foregroundColor: Colors.black,
                       elevation: 5,
-                      side: BorderSide(width: 2,color: Colors.black),
+                      side: const BorderSide(width: 2, color: Colors.black),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () {}, child: Text("Message")),
+                    onPressed: () {},
+                    child: const Text("Message")),
                 OutlinedButton(
-                    style: ElevatedButton.styleFrom(
+                    style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       foregroundColor: Colors.black,
                       elevation: 5,
-                      side: BorderSide(width: 2,color: Colors.black),
+                      side: const BorderSide(width: 2, color: Colors.black),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () {}, child: Text("Email")),
-
+                    onPressed: () {},
+                    child: const Text("Email")),
                 OutlinedButton(
-                    style: ElevatedButton.styleFrom(
+                    style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.transparent,
                       foregroundColor: Colors.black,
                       elevation: 5,
-                      side: BorderSide(width: 2,color: Colors.black),
+                      side: const BorderSide(width: 2, color: Colors.black),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    onPressed: () {}, child: Icon(Icons.arrow_drop_down)),
+                    onPressed: () {},
+                    child: const Icon(Icons.arrow_drop_down)),
               ],
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Container(
+            child: SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
@@ -119,25 +121,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
                 onPressed: () {
-                  print("i am clicked");
+                  log("i am clicked");
                 },
-                child: Text("Elevated"),
+                child: const Text("Elevated"),
               ),
             ),
           ),
-          TextButton(onPressed: () {}, child: Text("Text")),
+          TextButton(onPressed: () {}, child: const Text("Text")),
           OutlinedButton(
-              style: ElevatedButton.styleFrom(
+              style: OutlinedButton.styleFrom(
                 backgroundColor: Colors.transparent,
                 foregroundColor: Colors.black,
                 elevation: 5,
-                side: BorderSide(width: 2,color: Colors.black),
+                side: const BorderSide(width: 2, color: Colors.black),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              onPressed: () {}, child: Text("Outlined")),
-          IconButton(onPressed: () {}, icon: Icon(Icons.add)),
+              onPressed: () {},
+              child: const Text("Outlined")),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.add)),
         ],
       ),
     );

@@ -13,10 +13,10 @@ class UserModel {
 
   Map<String, dynamic> toMap() {
     return {
-      'id': this.id,
-      'name': this.name,
-      'contact': this.contact,
-      'email': this.email,
+      'id': id,
+      'name': name,
+      'contact': contact,
+      'email': email,
     };
   }
 
@@ -24,7 +24,7 @@ class UserModel {
     return UserModel(
       id: map['id'] as String,
       name: map['name'] as String,
-      contact: map['contact'] as String,
+      contact: map['contact'] as String?,
       email: map['email'] as String,
     );
   }

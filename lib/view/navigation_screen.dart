@@ -15,9 +15,7 @@ class NavigationScreen extends StatefulWidget {
 
 class _NavigationScreenState extends State<NavigationScreen> {
   int currentIndex = 0;
-  final PageController pageController = PageController(
-    // viewportFraction: 0.8
-  );
+  final PageController pageController = PageController();
 
   @override
   Widget build(BuildContext context) {
@@ -29,40 +27,29 @@ class _NavigationScreenState extends State<NavigationScreen> {
         showUnselectedLabels: false,
         type: BottomNavigationBarType.fixed,
         unselectedItemColor: Colors.black54,
-        onTap: (int index){
+        onTap: (int index) {
           setState(() {
             pageController.jumpToPage(index);
             currentIndex = index;
           });
         },
-        items: [
-          BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: "Home"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.search),
-              label: "Search"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.add_shopping_cart),
-              label: "Cart"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.history),
-              label: "Orders"),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: "Profile"),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: "Search"),
+          BottomNavigationBarItem(icon: Icon(Icons.add_shopping_cart), label: "Cart"),
+          BottomNavigationBarItem(icon: Icon(Icons.history), label: "Orders"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
       ),
       body: PageView(
-        // physics: NeverScrollableScrollPhysics(),
         controller: pageController,
-        onPageChanged: (int index){
+        onPageChanged: (int index) {
           setState(() {
             currentIndex = index;
           });
         },
-        children: [
-          SearchScreen(),
+        children: const [
+          HomeScreen(),
           SearchScreen(),
           CartScreen(),
           OrderScreen(),
